@@ -114,6 +114,16 @@ var customScripts = {
     },
     init: function () {
         customScripts.onePageNav();
+        // the last section (#contactUs) is too short for the scroll-spy threshold:
+        // the page never scrolls far enough for it to become current. At the very
+        // bottom, force Contact active so the nav highlights like every other section.
+        // Bound after onePageNav so this handler gets the last word per scroll event.
+        $(window).on('scroll', function () {
+            if ($(window).scrollTop() + $(window).height() >= $(document).height() - 4) {
+                $('#mainNav li').removeClass('active');
+                $('#mainNav li a[href="#contactUs"]').parent().addClass('active');
+            }
+        });
         customScripts.profile();
         customScripts.fancybox();
         customScripts.slider();
