@@ -14,6 +14,9 @@ a:hover, a:focus { color: #b91c1c; }
 /* intro paragraph: the recolor left this tint; zinc reads on white */
 #introText p { color: #52525b; }
 
+/* section bases after removing the template's stock textures */
+#portfolio, #contactUs { background: #ffffff; }
+
 /* under-construction banner pinned at the very top */
 .construction-banner {
   background: #b91c1c;
