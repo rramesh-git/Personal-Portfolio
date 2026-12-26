@@ -114,21 +114,18 @@ var customScripts = {
     },
     init: function () {
         customScripts.onePageNav();
-        // the last section (#contactUs) is too short for the scroll-spy threshold:
-        // the page never scrolls far enough for it to become current. At the very
-        // bottom, force Contact active so the nav highlights like every other section.
-        // Bound after onePageNav so this handler gets the last word per scroll event.
-        $(window).on('scroll', function () {
-            if ($(window).scrollTop() + $(window).height() >= $(document).height() - 4) {
-                $('#mainNav li').removeClass('active');
-                $('#mainNav li a[href="#contactUs"]').parent().addClass('active');
-            }
-        });
         customScripts.profile();
         customScripts.fancybox();
         customScripts.slider();
         customScripts.owlSlider();
         customScripts.bannerHeight();
+        // email: the address is assembled from fragments on click, so no scraper
+        // ever sees the full string (or an @, or a mailto:) in the page source
+        $('#emailLink').on('click', function (e) {
+            e.preventDefault();
+            var addr = ['rame', 'shra', 'ghu'].join('') + String.fromCharCode(64) + ['gm', 'ail', '.c', 'om'].join('');
+            window.location.href = 'ma' + 'ilt' + 'o:' + addr;
+        });
     }
 }
 $('document').ready(function () {
