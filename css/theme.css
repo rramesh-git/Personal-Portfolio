@@ -17,6 +17,43 @@ a:hover, a:focus { color: #b91c1c; }
 /* section bases after removing the template's stock textures */
 #portfolio, #contactUs { background: #ffffff; }
 
+/* portfolio cards: bounded image height with top/bottom breathing room,
+   matted card background (the stock sheet stretches wide art into flat
+   strips and pads the hover overlay with 20% of card WIDTH, which pushes
+   the text off short cards) */
+#portfolio .portfolio-item {
+  padding: 22px 16px;
+  background: #ffffff;
+  text-align: center;
+}
+#portfolio .portfolio-item img {
+  height: 340px;
+  width: 100%;
+  object-fit: contain;
+}
+#portfolio .portfolio-item:hover .portfolio-desc {
+  padding-top: 0 !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#portfolio .portfolio-item .portfolio-desc .folio-info {
+  height: auto !important;
+  top: 0 !important;
+  padding: 10px 16px !important;
+  opacity: 0;
+  transition: opacity 200ms ease-in-out;
+}
+#portfolio .portfolio-item:hover .folio-info {
+  opacity: 1;
+  height: auto !important;
+  top: 0 !important;
+}
+@media (prefers-color-scheme: dark) {
+  #portfolio .portfolio-item { background: #141417; }
+}
+
 /* under-construction banner pinned at the very top */
 .construction-banner {
   background: #b91c1c;
@@ -28,8 +65,8 @@ a:hover, a:focus { color: #b91c1c; }
 }
 
 /* portfolio filter buttons (unstyled in the stock template) */
-#filter ul { list-style: none; padding: 0; }
-#filter ul li { display: inline-block; margin: 0 6px 10px 0; }
+#filter ul, #hobbyFilter ul { list-style: none; padding: 0; }
+#filter ul li, #hobbyFilter ul li { display: inline-block; margin: 0 6px 10px 0; }
 .btn-theme {
   display: inline-block;
   background: #dc2626;
