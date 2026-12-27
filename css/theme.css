@@ -56,6 +56,14 @@ a:hover, a:focus { color: #b91c1c; }
 
 /* (the under-construction banner was removed 2026-12-26) */
 
+/* portfolio cards: the isotope filter class "media" collides with Bootstrap's
+   .media component (margin-top: 15px), lifting the projects card 15px above
+   its row-mates; neutralize the component margin inside the grid */
+.portfolio-items article.media,
+#hobbiesGrid article.media {
+  margin-top: 0;
+}
+
 /* portfolio filter buttons (unstyled in the stock template) */
 #filter ul, #hobbyFilter ul { list-style: none; padding: 0; }
 #filter ul li, #hobbyFilter ul li { display: inline-block; margin: 0 6px 10px 0; }
