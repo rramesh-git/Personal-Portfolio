@@ -306,4 +306,28 @@ a:hover, a:focus { color: #b91c1c; }
   .experience-details .col-md-6 {
     margin-bottom: 20px;
   }
+  /* Toolkit: stock mobile rules force .chart-text inline-block !important and
+     .skillBox shrink-to-fit, so each box has a different width and its label
+     centers off the circle; full-width boxes, centered circle and text */
+  .skillBox {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .skillBox .diagram {
+    float: none;
+    margin: 0 auto;
+  }
+  .skillBox .chart-text {
+    display: block !important;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .skillBox .chart-text h4,
+  .skillBox .chart-text p {
+    display: block;
+    width: 100%;
+  }
 }
