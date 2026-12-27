@@ -190,3 +190,101 @@ a:hover, a:focus { color: #b91c1c; }
   #introText p { color: #a1a1aa; }
   .construction-banner { background: #dc2626; }
 }
+
+/* ---- mobile fixes (Firefox/Android reported): tagline strikethrough, hero fit, scrim, headline, floating button ---- */
+@media (max-width: 767px) {
+  /* the caption is an inline span; when it wraps, every line box draws its own
+     top/bottom borders, slicing the text. Make it one atomic box. */
+  .banner-content .heroText .caption {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 10px 0;
+    line-height: 1.5;
+  }
+  /* hero: cover-fit image with a guaranteed height; content anchored low so it
+     always clears the fixed header (construction banner + navbar ~124-172px) */
+  .banner-container {
+    min-height: 420px;
+    overflow: hidden;
+  }
+  .banner-container > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+  .banner-content {
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 0 20px 84px;
+  }
+  .heroText { margin-top: 0; }
+  .banner-content .heroText h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .banner-content .heroText h2 span { font-size: 20px; }
+  /* uniform scrim: the left-to-right gradient leaves the right half pale at phone widths */
+  .banner-container::after {
+    background: rgba(0, 0, 0, 0.55);
+  }
+  /* intro headline: stop the ragged six-line pile-up at 40px */
+  #introText h1 {
+    font-size: 26px;
+    text-wrap: balance;
+  }
+  /* floating scroll button: keep it clear of content */
+  .topHome { right: 12px; bottom: 12px; }
+  body { padding-bottom: 64px; }
+  /* navbar brand: the Pacifico script font wraps at phone width and the fixed
+     50px navbar height clips the second line; keep it on one line */
+  .header .navbar-brand {
+    height: auto;
+    line-height: 1.3;
+    white-space: nowrap;
+    padding: 14px 10px;
+    max-width: 75vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header .navbar-brand b { font-size: 19px; }
+  /* the tagline rules are faint against the scrim on small screens */
+  .banner-content .heroText .caption { border-color: rgba(255, 255, 255, 0.55); }
+  /* anchor jumps from the nav land section headings under the fixed header */
+  section[id] { scroll-margin-top: 150px; }
+  /* portfolio/hobby cards only reveal their title and description on hover,
+     which never fires on touch devices; show them statically under the image
+     (the stock .portfolio-desc is an absolute overlay ON the image, where
+     white text lands on the light artwork and disappears) */
+  .portfolio-item .portfolio-desc,
+  #portfolio .portfolio-item .portfolio-desc {
+    position: static;
+    display: block;
+    height: auto;
+    top: 0;
+    padding-top: 0 !important;
+  }
+  .portfolio-item .portfolio-desc .folio-info,
+  #portfolio .portfolio-item .portfolio-desc .folio-info {
+    height: auto;
+    opacity: 1;
+    top: 0;
+    padding: 12px 4px 0;
+  }
+  #portfolio .portfolio-item .portfolio-desc .folio-info h5,
+  .portfolio-item .portfolio-desc .folio-info h5 {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
