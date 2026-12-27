@@ -287,4 +287,9 @@ a:hover, a:focus { color: #b91c1c; }
     font-size: 15px;
     line-height: 1.35;
   }
+  /* contact section: desktop-scale section padding reads as dead space on phones */
+  .secPad { padding-top: 40px !important; padding-bottom: 40px !important; }
+  /* small red buttons: darker red so white labels clear WCAG AA contrast */
+  .btn-theme { background: #b91c1c; border-color: #b91c1c; }
+  .btn-theme.current { background: #b91c1c; border-color: #b91c1c; }
 }
