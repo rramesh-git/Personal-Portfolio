@@ -292,4 +292,27 @@ a:hover, a:focus { color: #b91c1c; }
   /* small red buttons: darker red so white labels clear WCAG AA contrast */
   .btn-theme { background: #b91c1c; border-color: #b91c1c; }
   .btn-theme.current { background: #b91c1c; border-color: #b91c1c; }
+  /* Experience & Highlights: floated icons and nested column padding made
+     each card wrap differently; one uniform stacked structure per card */
+  .experience-details .col-md-5,
+  .experience-details .col-md-7 {
+    width: 100%;
+    float: none;
+    padding: 0;
+  }
+  .experience-details .icon-block {
+    float: none;
+    margin: 0 0 2px;
+  }
+  .experience-details .icon-block i {
+    font-size: 34px;
+    margin: 0;
+  }
+  .experience-details .pull-left {
+    float: none;
+    width: 100%;
+  }
+  .experience-details .col-md-6 {
+    margin-bottom: 20px;
+  }
 }
