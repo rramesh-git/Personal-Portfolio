@@ -2,7 +2,7 @@
 
 - Banner panorama: original photograph by Raghu Ramesh.
 - Neuron-to-chart illustration (About section): original inline SVG drawn for this site.
-- Portfolio "Histone Modification Explorer": histone-code conceptual diagram by Raghu Ramesh (watermarked, web resolution).
+- Portfolio "Glia Transcriptional Networks" (formerly Histone Modification Explorer): histone-code conceptual diagram by Raghu Ramesh (watermarked, web resolution).
 - Portfolio "Cells with a superhero alter ego": original SVG artwork drawn for this site.
 - Portfolio "JNeurosci Spotlight": myelinated neuron illustration by Raghu Ramesh (watermarked, web resolution).
 - Portfolio "GitHub portfolio": original SVG artwork drawn for this site.
