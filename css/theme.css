@@ -387,6 +387,7 @@ a:hover, a:focus { color: #b91c1c; }
 }
 .feature-stats b { color: #18181b; }
 .feature-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.feature-app-body .hero-art { margin: 24px 0 0; max-width: 360px; }
 .btn-ghost { background: transparent; color: #dc2626; border: 1px solid #dc2626; }
 .btn-ghost:hover, .btn-ghost:focus { background: #dc2626; color: #ffffff; text-decoration: none; }
 
