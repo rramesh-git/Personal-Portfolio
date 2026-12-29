@@ -411,3 +411,41 @@ a:hover, a:focus { color: #b91c1c; }
   .feature-app-body h3 { font-size: 24px; }
   .hero-cta { margin-top: 14px; }
 }
+
+/* ---- second-app card inside the intro statement ---- */
+.mini-app {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 16px;
+  margin-top: 28px;
+  box-shadow: 0 10px 26px rgba(9, 9, 11, 0.06);
+}
+.mini-app-media {
+  flex: 0 0 220px;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+}
+.mini-app-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini-app-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.mini-app-body h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; color: #18181b; }
+.mini-app-pitch { margin: 0 0 16px; color: #3f3f46; font-size: 15px; }
+
+@media (prefers-color-scheme: dark) {
+  .mini-app { background: #141417; border-color: #27272a; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4); }
+  .mini-app-media { border-color: #27272a; }
+  .mini-app-body h3 { color: #fafafa; }
+  .mini-app-pitch { color: #d4d4d8; }
+}
+
+@media (max-width: 767px) {
+  .mini-app { flex-direction: column; padding: 12px; gap: 12px; }
+  .mini-app-media { flex: none; }
+  .mini-app-media img { height: auto; }
+  .mini-app-body h3 { font-size: 19px; }
+}
