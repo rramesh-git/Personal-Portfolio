@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myelin Transcriptome Clock</title>
+<meta name="description" content="Interactive explorer of myelin-gene expression trajectories across the developing human brain: 524 postmortem RNA-seq samples, 26 structures, 8 post-conceptional weeks to 40 years (BrainSpan).">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Myelin Transcriptome Clock</h1>
+  <p class="tagline">The molecular trajectory of myelination in the human brain: how 15 core myelin-gene programs rise across development, region by region, from before birth to age 40.</p>
+  <nav id="tabs">
+    <button data-tab="traj" class="active">Trajectory</button>
+    <button data-tab="net">Gene network</button>
+    <button data-tab="heat">Heatmap</button>
+    <button data-tab="rank">Ranking</button>
+  </nav>
+  <p class="status" id="status">loading data&hellip;</p>
+</header>
+
+<section id="tab-traj" class="tab">
+  <div class="controls">
+    <label for="geneSel">Gene</label>
+    <select id="geneSel"></select>
+    <button id="panelBtn" class="ghost" title="Plot the 15-gene panel mean">panel mean</button>
+  </div>
+  <div class="chips" id="structChips"></div>
+  <svg id="trajSvg" class="chart" viewBox="0 0 900 440" role="img" aria-label="Gene expression trajectory by age and brain structure"></svg>
+  <p class="hint">Each dot is one BrainSpan sample (log2 RPKM+1); lines are 18-bin means per structure. Dashed vertical marks birth (~40 post-conceptional weeks).</p>
+</section>
+
+<section id="tab-net" class="tab" hidden>
+  <div class="controls">
+    <label for="netWin">Window</label>
+    <select id="netWin"></select>
+    <label for="netTh" title="Minimum |Pearson r| to draw an edge">edge r &ge;</label>
+    <input type="range" id="netTh" min="0.30" max="0.90" step="0.05" value="0.40" style="width: 130px">
+    <span id="netCount" class="legend"></span>
+  </div>
+  <svg id="netSvg" class="chart" viewBox="0 0 900 470" role="img" aria-label="Myelin gene co-expression network"></svg>
+  <div class="legend">
+    <span><span class="k" style="background:#ef4444"></span>positive correlation</span>
+    <span><span class="k" style="background:#14b8a6"></span>negative correlation</span>
+    <span>click a gene to open its trajectory</span>
+  </div>
+  <p class="hint">Edges are Pearson correlations between the two genes' expression across all samples in the selected window; only |r| at or above the threshold is drawn.</p>
+</section>
+
+<section id="tab-heat" class="tab" hidden>
+  <div class="controls">
+    <label for="heatWin">Window</label>
+    <select id="heatWin"></select>
+    <label for="heatScope">Rows</label>
+    <select id="heatScope">
+      <option value="panel">myelin panel (15)</option>
+      <option value="all">panel + top 20 myelin-like</option>
+    </select>
+  </div>
+  <svg id="heatSvg" class="chart" viewBox="0 0 940 640" role="img" aria-label="Mean expression heatmap, genes by brain structure"></svg>
+  <p class="hint">Cell = mean log2 expression of the gene in the structure during the window. Columns ordered by adult panel mean (myelin-richest left). Hover for values.</p>
+</section>
+
+<section id="tab-rank" class="tab" hidden>
+  <table id="rankTable">
+    <thead><tr><th>#</th><th>Gene</th><th>Description</th><th>Correlation with panel</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Every gene in the BrainSpan matrix ranked by Pearson correlation of its lifespan profile with the 15-gene myelin panel (524 samples). Click a row to open its trajectory. PLLP, ENPP2, OPALIN and kin rising to the top is the method validating itself: they are myelin-associated genes that were not in the seed panel.</p>
+</section>
+
+<footer>
+  <p><strong>What this shows.</strong> mRNA expression of myelin-gene programs, not myelin itself: postmortem bulk RNA-seq is a proxy for the oligodendrocyte myelination program, and bulk tissue mixes cell types. Values are normalized RPKM (BrainSpan Gencode v10), log2(x+1).</p>
+  <p><strong>Panel.</strong> MBP, PLP1, MOBP, MOG, MAG, CNP, MAL, CLDN11, OLIG1, OLIG2, SOX10, NKX2-2 (CNS/myelin core) plus PMP22, MPZ, EGR2 (predominantly peripheral-myelin genes, kept as a CNS-vs-PNS contrast). MYRF is absent from the BrainSpan matrix. The panel mean is the mean of the 15 genes' log2 values per sample.</p>
+  <p><strong>Data.</strong> BrainSpan Atlas of the Developing Human Brain, Developmental Transcriptome: 524 samples, 42 donors, 26 structures, 8 pcw&ndash;40 yr. Source: <a href="https://brainspan.org" rel="noopener">brainspan.org</a> (RNA-Seq Gencode v10 summarized to genes). Kang et al., <em>Nature</em> 478:673 (2011). An independent personal project by <a href="https://raghuramesh.com">Raghu Ramesh</a>, not affiliated with the NIH or the Allen Institute.</p>
+</footer>
+</div>
+<div id="tooltip"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
