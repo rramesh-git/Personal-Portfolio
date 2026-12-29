@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="js/fancybox/jquery.fancybox.css" type="text/css" media="screen" />
 <link rel="stylesheet" type="text/css" href="css/da-slider.css" />
 <link rel="stylesheet" href="css/styles.css" />
-<link rel="stylesheet" href="css/theme.css?v=6" />
+<link rel="stylesheet" href="css/theme.css?v=7" />
 <link href="css/font-awesome.min.css" rel="stylesheet">
 <noscript><style>.hero-art .trend { stroke-dashoffset: 0; }</style></noscript>
 </head>
@@ -45,7 +45,11 @@
       <div class="heroText">
         <h2><span>Hello, I'm</span><br>
           Raghu</h2>
-        <span class="caption">Data scientist &middot; Neuroscientist &middot; Molecular Biologist</span> </div>
+        <span class="caption">Data scientist &middot; Neuroscientist &middot; Molecular Biologist</span>
+        <div class="hero-cta">
+          <a class="btn btn-lg btn-theme" href="/explorer/" target="_blank">Explore the live app&ensp;<i class="fa fa-angle-right"></i></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -60,6 +64,32 @@ pipelines, and extracting meaningful insights from genomic and transcriptomic da
 biological datasets. Demonstrated ability to solve analytical problems, optimize computational workflows, and
 communicate research findings in an accessible manner.
       </p>
+    </div>
+  </div>
+</section>
+<!--Featured project-->
+<section id="featured" class="secPad">
+  <div class="container">
+    <div class="feature-app">
+      <a class="feature-app-media" href="/explorer/" target="_blank" aria-label="Launch the Glia Transcriptional Networks app">
+        <img src="images/portfolio/app-browser.jpg" alt="Glia Transcriptional Networks genome browser showing the Mpz gene in Schwann cells: histone-mark signal tracks, the gene model, and called enhancers" />
+      </a>
+      <div class="feature-app-body">
+        <span class="feature-tag"><span class="pulse-dot"></span>Featured project &middot; live</span>
+        <h3>Glia Transcriptional Networks</h3>
+        <p>Pick a gene and get its regulatory landscape: histone-mark signal tracks, called
+        enhancers and promoters, and a predicted transcription-factor network. Rat and human,
+        built end-to-end from public ChIP-seq data.</p>
+        <ul class="feature-stats">
+          <li><b>Rust</b> API server</li>
+          <li><b>Python + Snakemake</b> pipeline</li>
+          <li><b>ML</b> inference in the browser</li>
+        </ul>
+        <div class="feature-actions">
+          <a class="btn btn-lg btn-theme" href="/explorer/" target="_blank">Launch the app</a>
+          <a class="btn btn-lg btn-ghost" href="https://github.com/rramesh-git/glia-transcriptional-networks" target="_blank">View the code</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
