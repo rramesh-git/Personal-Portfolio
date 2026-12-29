@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="js/fancybox/jquery.fancybox.css" type="text/css" media="screen" />
 <link rel="stylesheet" type="text/css" href="css/da-slider.css" />
 <link rel="stylesheet" href="css/styles.css" />
-<link rel="stylesheet" href="css/theme.css?v=9" />
+<link rel="stylesheet" href="css/theme.css?v=10" />
 <link href="css/font-awesome.min.css" rel="stylesheet">
 <noscript><style>.hero-art .trend { stroke-dashoffset: 0; }</style></noscript>
 </head>
@@ -63,21 +63,6 @@ pipelines, and extracting meaningful insights from genomic and transcriptomic da
 biological datasets. Demonstrated ability to solve analytical problems, optimize computational workflows, and
 communicate research findings in an accessible manner.
       </p>
-      <div class="mini-app">
-        <a class="mini-app-media" href="/myelin/" target="_blank">
-          <img src="images/portfolio/myelin-app.jpg" alt="Myelin Transcriptome Clock: myelin-gene expression trajectories by age and brain region" />
-        </a>
-        <div class="mini-app-body">
-          <span class="feature-tag"><span class="pulse-dot"></span>Live app &middot; BrainSpan RNA-seq</span>
-          <h3>Myelin Transcriptome Clock</h3>
-          <p class="mini-app-pitch">The molecular trajectory of myelination, region by region, from before birth to
-          age 40, built on public developmental RNA-seq.</p>
-          <div class="feature-actions">
-            <a class="btn btn-theme" href="/myelin/" target="_blank">Launch the app</a>
-            <a class="btn btn-ghost" href="https://github.com/rramesh-git/myelin-transcriptome-clock" target="_blank">View the code</a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -126,6 +111,81 @@ communicate research findings in an accessible manner.
           </g>
           <circle class="soma" cx="70" cy="115" r="22" fill="var(--accent-soft)" stroke="var(--brown)" stroke-width="2"/>
           <circle cx="70" cy="115" r="8" fill="var(--brown)" opacity="0.55"/>
+          <g fill="none" stroke="var(--muted)" stroke-width="1.2" opacity="0.6">
+            <path d="M306 60 L306 148" opacity="0.4"/>
+            <path d="M306 148 L412 148" stroke-dasharray="3 5"/>
+          </g>
+          <g class="bars" fill="var(--muted)" opacity="0.45">
+            <rect x="322" y="122" width="9" height="26" rx="2"/>
+            <rect x="337" y="108" width="9" height="40" rx="2"/>
+            <rect x="352" y="114" width="9" height="34" rx="2"/>
+            <rect x="367" y="94" width="9" height="54" rx="2"/>
+            <rect x="382" y="102" width="9" height="46" rx="2"/>
+            <rect x="397" y="80" width="9" height="68" rx="2"/>
+          </g>
+          <polyline class="trend" points="312 100 332 92 356 100 380 76 406 66" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="points" fill="var(--accent)">
+            <circle cx="312" cy="100" r="3.2"/>
+            <circle cx="332" cy="92" r="3.2"/>
+            <circle cx="356" cy="100" r="3.2"/>
+            <circle cx="380" cy="76" r="3.2"/>
+            <circle cx="406" cy="66" r="3.2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="feature-app">
+      <a class="feature-app-media" href="/myelin/" target="_blank" aria-label="Launch the Myelin Transcriptome Clock app">
+        <img src="images/portfolio/myelin-app.jpg" alt="Myelin Transcriptome Clock app showing myelin-gene expression trajectories by age and brain region" />
+      </a>
+      <div class="feature-app-body">
+        <span class="feature-tag"><span class="pulse-dot"></span>Featured project &middot; live</span>
+        <h3>Myelin Transcriptome Clock</h3>
+        <p>The molecular trajectory of myelination, region by region, from before birth to age 40: lifespan curves
+        per brain region, a co-expression network that reorganizes across development, and a transcriptome-wide
+        ranking of myelin-like genes. Built on public BrainSpan RNA-seq.</p>
+        <ul class="feature-stats">
+          <li><b>Python</b> analysis pipeline</li>
+          <li><b>BrainSpan</b> RNA-seq atlas</li>
+          <li><b>524</b> samples &middot; 26 regions</li>
+        </ul>
+        <div class="feature-actions">
+          <a class="btn btn-lg btn-theme" href="/myelin/" target="_blank">Launch the app</a>
+          <a class="btn btn-lg btn-ghost" href="https://github.com/rramesh-git/myelin-transcriptome-clock" target="_blank">View the code</a>
+        </div>
+        <svg class="hero-art" viewBox="0 0 420 220" role="img" aria-label="An oligodendrocyte extending three processes that myelinate segments of three axons; one axon rises into a data chart">
+          <defs>
+            <linearGradient id="axfade">
+              <stop offset="0.5" style="stop-color: var(--muted); stop-opacity: 0.7"/>
+              <stop offset="1" style="stop-color: var(--muted); stop-opacity: 0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-width="1.5">
+            <path d="M8 70 H305" stroke="url(#axfade)"/>
+            <path d="M8 111 H280" stroke="url(#axfade)"/>
+            <path d="M8 160 H290 C300 160 312 140 312 104" stroke="var(--muted)" stroke-opacity="0.7"/>
+          </g>
+          <g class="dendrites" fill="none" stroke="var(--brown)" stroke-width="2.5" stroke-linecap="round">
+            <path d="M84 103 C110 88 140 74 168 70"/>
+            <path d="M86 115 C125 115 135 112 168 111"/>
+            <path d="M84 127 C110 142 140 158 168 160"/>
+          </g>
+          <path class="pulse" d="M208 160 H290 C300 160 312 140 312 104" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 240"/>
+          <g fill="var(--brown)" opacity="0.9">
+            <rect x="170" y="60" width="30" height="20" rx="10"/>
+            <rect x="212" y="60" width="30" height="20" rx="10"/>
+            <rect x="170" y="101" width="30" height="20" rx="10"/>
+            <rect x="212" y="101" width="30" height="20" rx="10"/>
+            <rect x="170" y="150" width="30" height="20" rx="10"/>
+            <rect x="212" y="150" width="30" height="20" rx="10"/>
+          </g>
+          <g class="nodes" fill="var(--accent)">
+            <circle cx="206" cy="70" r="3.2"/>
+            <circle cx="206" cy="111" r="3.2"/>
+            <circle cx="206" cy="160" r="3.2"/>
+          </g>
+          <circle class="soma" cx="62" cy="115" r="24" fill="var(--accent-soft)" stroke="var(--brown)" stroke-width="2"/>
+          <circle cx="62" cy="115" r="9" fill="var(--brown)" opacity="0.55"/>
           <g fill="none" stroke="var(--muted)" stroke-width="1.2" opacity="0.6">
             <path d="M306 60 L306 148" opacity="0.4"/>
             <path d="M306 148 L412 148" stroke-dasharray="3 5"/>
