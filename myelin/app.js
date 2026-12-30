@@ -21,6 +21,7 @@ const state = {
   heatScope: "panel",
 };
 
+const DEFAULT_AC = ["M1C", "V1C", "CBC"]; // default regions: motor, visual, cerebellar cortex
 let panelVals = []; // per-sample mean of the 15 panel genes
 
 /* ---------- data access ---------- */
@@ -74,9 +75,31 @@ function buildStructChips() {
     c.onclick = () => {
       if (state.structs.has(i)) state.structs.delete(i); else state.structs.add(i);
       c.classList.toggle("on");
+      updateAllBtn();
       renderTraj();
     };
     box.appendChild(c);
+  });
+}
+function updateAllBtn() {
+  const all = state.structs.size === D.data.meta.structures.length;
+  $("#allBtn").textContent = all ? "default regions" : "all regions";
+}
+function buildAcrLegend() {
+  const grid = $("#acrGrid");
+  grid.innerHTML = "";
+  D.data.meta.structures.forEach((st, i) => {
+    const row = document.createElement("div");
+    row.className = "acr-row";
+    const dot = document.createElement("span");
+    dot.className = "acr-dot";
+    dot.style.background = structColor(i);
+    const code = document.createElement("b");
+    code.textContent = st.acr;
+    const name = document.createElement("span");
+    name.textContent = st.name;
+    row.append(dot, code, name);
+    grid.appendChild(row);
   });
 }
 function buildWindowSelects() {
@@ -323,10 +346,19 @@ document.querySelectorAll("nav#tabs button").forEach((b) => b.addEventListener("
     return sum / M.panel_size;
   });
   // default structures: motor, visual, cerebellum
-  const defAc = ["M1C", "V1C", "CBC"];
-  M.structures.forEach((st, i) => { if (defAc.includes(st.acr)) state.structs.add(i); });
+  M.structures.forEach((st, i) => { if (DEFAULT_AC.includes(st.acr)) state.structs.add(i); });
   buildGeneSelect();
   buildStructChips();
+  buildAcrLegend();
+  updateAllBtn();
+  $("#allBtn").onclick = () => {
+    const all = state.structs.size === M.structures.length;
+    state.structs.clear();
+    M.structures.forEach((st, i) => { if (!all || DEFAULT_AC.includes(st.acr)) state.structs.add(i); });
+    buildStructChips();
+    updateAllBtn();
+    renderTraj();
+  };
   buildWindowSelects();
   $("#panelBtn").onclick = () => { state.gene = -1; $("#geneSel").value = "-1"; renderTraj(); };
   $("#netTh").oninput = (e) => { state.netTh = parseFloat(e.target.value); renderNet(); };

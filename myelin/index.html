@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Myelin Transcriptome Clock</title>
 <meta name="description" content="Interactive explorer of myelin-gene expression trajectories across the developing human brain: 524 postmortem RNA-seq samples, 26 structures, 8 post-conceptional weeks to 40 years (BrainSpan).">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +27,15 @@
     <select id="geneSel"></select>
     <button id="panelBtn" class="ghost" title="Plot the 15-gene panel mean">panel mean</button>
   </div>
-  <div class="chips" id="structChips"></div>
+  <div class="chipsbar">
+    <button id="allBtn" title="Select every brain region (click again for the default: M1C, V1C, CBC)">all regions</button>
+    <div class="chips" id="structChips"></div>
+  </div>
+  <details id="acrLegend">
+    <summary>Brain region abbreviations (26 structures)</summary>
+    <div id="acrGrid" aria-label="Brain region abbreviation legend"></div>
+    <p class="hint">BrainSpan structure acronyms; the dot matches each region's color in the chips and the chart.</p>
+  </details>
   <svg id="trajSvg" class="chart" viewBox="0 0 900 440" role="img" aria-label="Gene expression trajectory by age and brain structure"></svg>
   <p class="hint">Each dot is one BrainSpan sample (log2 RPKM+1); lines are 18-bin means per structure. Dashed vertical marks birth (~40 post-conceptional weeks).</p>
 </section>
@@ -60,7 +68,7 @@
     </select>
   </div>
   <svg id="heatSvg" class="chart" viewBox="0 0 940 640" role="img" aria-label="Mean expression heatmap, genes by brain structure"></svg>
-  <p class="hint">Cell = mean log2 expression of the gene in the structure during the window. Columns ordered by adult panel mean (myelin-richest left). Hover for values.</p>
+  <p class="hint">Cell = mean log2 expression of the gene in the structure during the window. Columns ordered by adult panel mean (myelin-richest left). Hover for values. Region abbreviations are expanded in the legend on the Trajectory tab.</p>
 </section>
 
 <section id="tab-rank" class="tab" hidden>
@@ -78,6 +86,6 @@
 </footer>
 </div>
 <div id="tooltip"></div>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -55,6 +55,22 @@ nav#tabs button.active { background: var(--accent); border-color: var(--accent);
   color: var(--muted); user-select: none; background: var(--bg);
 }
 .chip.on { color: #fff; border-color: var(--cc, var(--accent)); background: var(--cc, var(--accent)); }
+.chipsbar { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; margin: 0.4rem 0 0.9rem; }
+.chipsbar .chips { margin: 0; }
+.chipsbar > button {
+  background: var(--bg); color: var(--accent);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.12rem 0.6rem; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+}
+.chipsbar > button:hover { border-color: var(--accent); }
+details#acrLegend { margin: -0.2rem 0 0.7rem; }
+details#acrLegend summary { color: var(--muted); font-size: 0.83rem; cursor: pointer; user-select: none; }
+details#acrLegend summary:hover { color: var(--accent); }
+#acrGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.1rem 1.4rem; font-size: 0.8rem; margin: 0.35rem 0 0.15rem; }
+.acr-row { display: flex; align-items: baseline; gap: 0.4rem; }
+.acr-row .acr-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.acr-row b { font-weight: 600; min-width: 4.3em; }
+.acr-row span:last-child { color: var(--muted); }
 svg.chart { width: 100%; height: auto; display: block; }
 .axis { stroke: var(--border); }
 .axis text { fill: var(--muted); font-size: 11px; }
